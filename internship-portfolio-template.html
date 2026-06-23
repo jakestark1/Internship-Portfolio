@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[Your Name] — Internship Portfolio</title>
+<style>
+  :root{
+    --ink:#1B2430;
+    --paper:#F7F5F0;
+    --paper-dim:#EFEBE2;
+    --clay:#C8714A;
+    --sage:#6E8268;
+    --line:#D8D2C4;
+    --text:#23262C;
+    --text-soft:#5B5E63;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--text);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    line-height:1.55;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; transition-duration:.01ms !important;}
+  }
+  h1,h2,h3{
+    font-family:'Fraunces','Georgia',serif;
+    font-weight:600;
+    margin:0;
+    color:var(--ink);
+  }
+  .mono{
+    font-family:'IBM Plex Mono','Courier New',monospace;
+    letter-spacing:.03em;
+  }
+  a{color:inherit;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- INSTRUCTIONS BANNER (delete before publishing) ---------- */
+  .howto{
+    background:#2B3340;
+    color:#D8DDE3;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    padding:14px 28px;
+    border-bottom:2px dashed var(--clay);
+  }
+  .howto b{color:#fff;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,245,240,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:14px 28px;}
+  .nav-name{font-family:'Fraunces',serif; font-weight:600; font-size:18px;}
+  .nav-links{display:flex; gap:24px; font-size:13px;}
+  .nav-links a{
+    text-decoration:none; color:var(--text-soft);
+    text-transform:uppercase; letter-spacing:.08em; font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+  }
+  .nav-links a:hover{color:var(--clay); border-bottom-color:var(--clay);}
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:90px 0 70px; border-bottom:1px solid var(--line); position:relative;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--clay);
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:24px; height:1px; background:var(--clay); display:inline-block;}
+  .hero h1{font-size:54px; line-height:1.05; max-width:680px;}
+  .hero .role{font-size:22px; color:var(--text-soft); margin-top:14px; font-family:'Fraunces',serif; font-style:italic;}
+  .hero-meta{
+    display:flex; gap:32px; margin-top:36px; flex-wrap:wrap;
+  }
+  .hero-meta div{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-soft);}
+  .hero-meta div span{display:block; color:var(--ink); font-size:14px; margin-top:4px;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:64px 0; border-bottom:1px solid var(--line);}
+  .section-head{display:flex; align-items:baseline; gap:16px; margin-bottom:40px;}
+  .section-num{font-family:'IBM Plex Mono',monospace; color:var(--clay); font-size:13px;}
+  .section-head h2{font-size:30px;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:48px;}
+  .about-grid p{color:var(--text-soft); max-width:520px;}
+  .field-notes{
+    background:var(--paper-dim);
+    border-left:3px solid var(--sage);
+    padding:18px 20px;
+    font-size:14px;
+  }
+  .field-notes .mono{font-size:11px; color:var(--sage); text-transform:uppercase; display:block; margin-bottom:8px;}
+
+  /* ---------- METRICS / IMPACT ---------- */
+  .metrics{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .metric{background:var(--paper); padding:28px 24px;}
+  .metric .num{font-family:'Fraunces',serif; font-size:40px; color:var(--clay); line-height:1;}
+  .metric .label{font-size:13px; color:var(--text-soft); margin-top:8px;}
+
+  /* ---------- PROJECT LOG ---------- */
+  .entry{
+    display:grid; grid-template-columns:140px 1fr; gap:32px;
+    padding:32px 0; border-top:1px solid var(--line);
+  }
+  .entry:first-of-type{border-top:none;}
+  .entry-date{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-soft); padding-top:4px;}
+  .entry-date .week{display:block; color:var(--ink); font-size:13px; margin-bottom:4px;}
+  .stamp{
+    display:inline-block;
+    margin-top:14px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--sage);
+    border:1.5px solid var(--sage);
+    padding:3px 8px;
+    transform:rotate(-2deg);
+    border-radius:2px;
+  }
+  .entry h3{font-size:21px; margin-bottom:8px;}
+  .entry p{color:var(--text-soft); margin:0 0 12px;}
+  .tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    background:var(--paper-dim);
+    color:var(--text-soft);
+    padding:4px 10px;
+    border-radius:12px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-list{display:flex; flex-wrap:wrap; gap:10px;}
+  .skill-pill{
+    border:1px solid var(--ink);
+    color:var(--ink);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    padding:6px 14px;
+    border-radius:20px;
+  }
+
+  /* ---------- REFLECTION ---------- */
+  .reflection-quote{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:24px;
+    line-height:1.4;
+    color:var(--ink);
+    max-width:680px;
+    border-left:3px solid var(--clay);
+    padding-left:24px;
+  }
+  .reflection-quote span{display:block; font-family:'IBM Plex Mono',monospace; font-style:normal; font-size:12px; color:var(--text-soft); margin-top:16px;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{padding:70px 0 90px;}
+  footer h2{font-size:32px; margin-bottom:18px;}
+  .contact-row{display:flex; gap:28px; flex-wrap:wrap; margin-top:22px;}
+  .contact-row a{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    text-decoration:none;
+    border-bottom:1px solid var(--clay);
+    padding-bottom:2px;
+    color:var(--ink);
+  }
+  .contact-row a:hover{color:var(--clay);}
+
+  @media (max-width:720px){
+    .hero h1{font-size:36px;}
+    .about-grid{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:1fr;}
+    .entry{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="howto">
+  <b>TEMPLATE — HOW TO USE:</b> Replace everything in [brackets] with your own info. Duplicate the <b>.entry</b> blocks under "Project Log" for each project (3–5 is plenty). Delete this banner div before publishing. Swap fonts/colors in the :root section if you want a different look — everything references those variables.
+</div>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-name">[Your Name]</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#impact">Impact</a>
+      <a href="#log">Project Log</a>
+      <a href="#skills">Skills</a>
+      <a href="#reflection">Reflection</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Internship Field Report &middot; [Summer 20XX]</div>
+    <h1>[Your Name]</h1>
+    <div class="role">[Job Title] at [Company Name]</div>
+    <div class="hero-meta">
+      <div>DURATION <span>[10 weeks, Jun–Aug]</span></div>
+      <div>TEAM <span>[Team / Department]</span></div>
+      <div>MANAGER <span>[Manager Name]</span></div>
+      <div>FOCUS <span>[e.g. Backend, Growth, Design]</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2>About this internship</h2>
+      </div>
+      <p>[2–4 sentences: what the company does, what your role was, and what problem space you worked in. Write it the way you'd explain it to a friend outside the industry — plain, specific, no jargon.]</p>
+      <p>[Optional second paragraph: what you were hoping to learn going in, and how that compares to what actually happened.]</p>
+    </div>
+    <div class="field-notes">
+      <span class="mono">Quick facts</span>
+      [Tech stack / tools used: e.g. Python, Figma, SQL]<br><br>
+      [Team size: e.g. 6 engineers, 1 PM]<br><br>
+      [Mentor / buddy: Name]
+    </div>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Impact, in numbers</h2>
+    </div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="num">[12%]</div>
+        <div class="label">[e.g. reduction in page load time]</div>
+      </div>
+      <div class="metric">
+        <div class="num">[3]</div>
+        <div class="label">[e.g. features shipped to production]</div>
+      </div>
+      <div class="metric">
+        <div class="num">[40+]</div>
+        <div class="label">[e.g. users interviewed for research]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Project log</h2>
+    </div>
+
+    <!-- Duplicate this .entry block for each project -->
+    <div class="entry">
+      <div class="entry-date">
+        <span class="week">Weeks 1–3</span>
+        [Jun 1 – Jun 19]
+      </div>
+      <div>
+        <h3>[Project Name]</h3>
+        <p>[What the problem or goal was — one sentence.]</p>
+        <p>[What you actually did and how — 2–3 sentences. Be concrete: what you built, decided, or changed.]</p>
+        <p>[The result — what changed because of this work. Tie back to a number if you have one.]</p>
+        <div class="tags">
+          <span class="tag">[React]</span>
+          <span class="tag">[SQL]</span>
+          <span class="tag">[A/B testing]</span>
+        </div>
+        <span class="stamp">Shipped</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-date">
+        <span class="week">Weeks 4–7</span>
+        [Jun 22 – Jul 17]
+      </div>
+      <div>
+        <h3>[Project Name]</h3>
+        <p>[What the problem or goal was.]</p>
+        <p>[What you did, how you did it, who you worked with.]</p>
+        <p>[The result or what you learned.]</p>
+        <div class="tags">
+          <span class="tag">[Tool]</span>
+          <span class="tag">[Tool]</span>
+        </div>
+        <span class="stamp">In review</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-date">
+        <span class="week">Weeks 8–10</span>
+        [Jul 20 – Aug 7]
+      </div>
+      <div>
+        <h3>[Project Name]</h3>
+        <p>[What the problem or goal was.]</p>
+        <p>[What you did, how you did it, who you worked with.]</p>
+        <p>[The result or what you learned.]</p>
+        <div class="tags">
+          <span class="tag">[Tool]</span>
+        </div>
+        <span class="stamp">Presented</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Skills sharpened</h2>
+    </div>
+    <div class="skills-list">
+      <span class="skill-pill">[Skill one]</span>
+      <span class="skill-pill">[Skill two]</span>
+      <span class="skill-pill">[Skill three]</span>
+      <span class="skill-pill">[Skill four]</span>
+      <span class="skill-pill">[Skill five]</span>
+      <span class="skill-pill">[Skill six]</span>
+    </div>
+  </div>
+</section>
+
+<section id="reflection">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2>Reflection</h2>
+    </div>
+    <div class="reflection-quote">
+      "[One honest paragraph about what surprised you, what you'd do differently, or what you're proud of. Write it like you mean it — this is the part people actually remember.]"
+      <span>— [Your Name], reflecting at the end of week 10]</span>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>[Let's talk]</h2>
+    <p style="color:var(--text-soft); max-width:480px;">[One line inviting the reader to reach out — e.g. "Open to new grad roles starting Summer 2027. Happy to share code samples or talk through any of the above."]</p>
+    <div class="contact-row">
+      <a href="mailto:[your.email@example.com]">[your.email@example.com]</a>
+      <a href="[https://linkedin.com/in/yourname]">LinkedIn</a>
+      <a href="[https://github.com/yourname]">GitHub</a>
+      <a href="[https://yourwebsite.com]">Website</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
